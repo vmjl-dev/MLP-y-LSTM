@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Redes Neuronales (Informe V)</title>
+ <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div>Victor Jerez, V28001871</div>
+    <div>28 de Noviembre de 2025</div>
+  </header>
+
+  <h1>Redes Neuronales (Informe V)</h1>
+
+  <nav>
+    <ul>
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#mlp">Redes neuronales MLP</a></li>
+      <li><a href="#lstm">Redes neuronales LSTM</a></li>
+      <li><a href="#comparacion">Comparación MLP vs LSTM</a></li>
+      <li><a href="#entrenamiento">Entrenamiento y regularización</a></li>
+      <li><a href="#aplicaciones">Aplicaciones y casos</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="introduccion">
+      <h2>📖 Introducción</h2>
+      <p>Las redes neuronales modernas se organizan en arquitecturas adaptadas al tipo de dato y a la tarea. Las redes <strong>MLP</strong> (Multilayer Perceptron) son <em>feedforward</em> y procesan vectores de características para clasificación y regresión. Las <strong>LSTM</strong> son redes recurrentes diseñadas para secuencias, con mecanismos de memoria que capturan dependencias de largo plazo, superando el desvanecimiento del gradiente en RNN clásicas.</p>
+      <div class="callout">
+        <strong>Objetivo del informe:</strong> describir con rigor académico la estructura, funcionamiento, entrenamiento, ventajas y limitaciones de MLP y LSTM, y orientar su uso práctico en problemas estáticos y secuenciales.
+      </div>
+    </section>
+
+    <section id="mlp">
+      <h2>🧠 Redes neuronales MLP</h2>
+      <p>El MLP consiste en capas totalmente conectadas: una capa de entrada, una o más capas ocultas con funciones de activación no lineales y una capa de salida. Su poder reside en la composición de funciones que aproximan relaciones complejas en datos tabulares o vectores preprocesados.</p>
+
+      <h3>Estructura y activaciones</h3>
+      <ul>
+        <li><strong>Capas densas:</strong> cada neurona conecta con todas las de la capa anterior; pesos y sesgos se aprenden por gradiente.</li>
+        <li><strong>Activación:</strong> ReLU (rápida y evita saturación), Tanh/Sigmoide (útiles en capas finales o cuando se requiere acotar la salida), Softmax (clasificación multiclase).</li>
+        <li><strong>Normalización:</strong> BatchNorm/LayerNorm estabilizan el entrenamiento y aceleran la convergencia.</li>
+      </ul>
+
+      <h3>Capacidad de aproximación</h3>
+      <ul>
+        <li><strong>Teorema de aproximación universal:</strong> un MLP con una capa oculta suficientemente grande puede aproximar funciones continuas sobre compactos.</li>
+        <li><strong>Profundidad vs anchura:</strong> más capas permiten composiciones eficientes; más neuronas aumentan capacidad pero pueden sobreajustar.</li>
+      </ul>
+
+      <h3>Ventajas y limitaciones</h3>
+      <ul>
+        <li><strong>Ventajas:</strong> simplicidad, versatilidad en datos tabulares, fácil integración con regularización.</li>
+        <li><strong>Limitaciones:</strong> no modela temporalidad ni orden; requiere ingeniería de características cuando los datos no están estructurados.</li>
+      </ul>
+    </section>
+
+    <section id="lstm">
+      <h2>🔄 Redes neuronales LSTM</h2>
+      <p>Las LSTM introducen una célula de memoria y puertas de control para decidir qué información conservar, olvidar y exponer en cada paso temporal. Son idóneas para secuencias largas y contextos donde las dependencias no son locales.</p>
+
+      <h3>Arquitectura interna</h3>
+      <ul>
+        <li><strong>Puerta de olvido:</strong> atenúa o elimina información de la memoria cuando deja de ser relevante.</li>
+        <li><strong>Puerta de entrada:</strong> regula qué parte del estado candidato se incorpora a la memoria.</li>
+        <li><strong>Puerta de salida:</strong> decide qué parte del estado interno se expone como salida en cada paso.</li>
+        <li><strong>Estado oculto y estado de celda:</strong> el primero alimenta la siguiente capa; el segundo mantiene el contexto a largo plazo.</li>
+      </ul>
+
+      <h3>Variantes y extensiones</h3>
+      <ul>
+        <li><strong>GRU:</strong> simplifica las puertas, reduce parámetros con desempeño competitivo.</li>
+        <li><strong>BiLSTM:</strong> procesa secuencias en ambas direcciones para contexto completo.</li>
+        <li><strong>Stacked LSTM:</strong> varias capas recurrentes para mayor capacidad representacional.</li>
+      </ul>
+
+      <h3>Ventajas y limitaciones</h3>
+      <ul>
+        <li><strong>Ventajas:</strong> captura dependencias de largo alcance, útil con datos ruidosos y secuencias largas.</li>
+        <li><strong>Limitaciones:</strong> mayor costo computacional, entrenamiento más lento, sensible a hiperparámetros y longitud de secuencia.</li>
+      </ul>
+    </section>
+
+    <section id="comparacion">
+      <h2>📊 Comparación MLP vs LSTM</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Aspecto</th>
+            <th>MLP</th>
+            <th>LSTM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tipo de red</td>
+            <td>Feedforward</td>
+            <td>Recurrente</td>
+          </tr>
+          <tr>
+            <td>Dato principal</td>
+            <td>Vector/tabla</td>
+            <td>Secuencia temporal</td>
+          </tr>
+          <tr>
+            <td>Memoria</td>
+            <td>No explícita</td>
+            <td>Memoria con estado de celda</td>
+          </tr>
+          <tr>
+            <td>Complejidad</td>
+            <td>Menor, entrenamiento rápido</td>
+            <td>Mayor, entrenamiento más costoso</td>
+          </tr>
+          <tr>
+            <td>Uso típico</td>
+            <td>Clasificación/regresión en tabulares</td>
+            <td>NLP, voz, series temporales</td>
+          </tr>
+          <tr>
+            <td>Riesgo de sobreajuste</td>
+            <td>Moderado (controlable con regularización)</td>
+            <td>Alto si secuencias largas y pocos datos</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="entrenamiento">
+      <h2>🧭 Entrenamiento y regularización</h2>
+      <p>El desempeño de MLP y LSTM depende de un entrenamiento cuidadoso, la selección de hiperparámetros y técnicas de regularización para evitar sobreajuste y mejorar la generalización.</p>
+
+      <h3>Optimización</h3>
+      <ul>
+        <li><strong>Algoritmos:</strong> SGD con momentum, Adam, RMSProp; elección según estabilidad y tamaño de lote.</li>
+        <li><strong>Tasa de aprendizaje:</strong> programación (warmup, decay, ciclos) para convergencia estable.</li>
+        <li><strong>Inicialización:</strong> He/Xavier según activación para evitar saturación o explosión de gradientes.</li>
+      </ul>
+
+      <h3>Regularización</h3>
+      <ul>
+        <li><strong>L1/L2:</strong> penalizaciones sobre pesos para controlar complejidad del modelo.</li>
+        <li><strong>Dropout:</strong> aleatoriza conexiones durante el entrenamiento, útil en MLP y LSTM (variantes recurrentes).</li>
+        <li><strong>Early stopping:</strong> detiene entrenamiento al degradarse el rendimiento de validación.</li>
+        <li><strong>Data augmentation:</strong> en secuencias e inputs tabulares (ruido controlado, perturbaciones, ventanas deslizantes).</li>
+      </ul>
+
+      <h3>Buenas prácticas</h3>
+      <ul>
+        <li><strong>Validación cruzada:</strong> estratificada para clasificación; <span class="kbd">time-series split</span> para secuencias temporales.</li>
+        <li><strong>Normalización de datos:</strong> estandarización/min-max para MLP; escalado y alineación temporal para LSTM.</li>
+        <li><strong>Métricas:</strong> precisión/F1 para clasificación; MAE/RMSE para regresión; evaluación por ventana en series.</li>
+      </ul>
+    </section>
+
+    <section id="aplicaciones">
+      <h2>🏭 Aplicaciones y casos</h2>
+      <p>Elegir entre MLP y LSTM depende de la estructura del dato y del objetivo. A continuación, ejemplos representativos y decisiones de diseño.</p>
+
+      <h3>Casos adecuados para MLP</h3>
+      <ul>
+        <li><strong>Tabulares empresariales:</strong> scoring de crédito, detección de churn, clasificación de riesgo con features agregadas.</li>
+        <li><strong>Sensores no secuenciales:</strong> diagnóstico puntual mediante vectores de características.</li>
+        <li><strong>Preprocesamiento + MLP:</strong> embeddings o estadísticas agregadas de secuencias cuando no se requiere orden.</li>
+      </ul>
+
+      <h3>Casos adecuados para LSTM</h3>
+      <ul>
+        <li><strong>Series temporales:</strong> predicción de demanda, clima, señales biomédicas con patrones de largo plazo.</li>
+        <li><strong>NLP:</strong> etiquetado de secuencias, modelado de lenguaje, análisis de sentimientos con contexto.</li>
+        <li><strong>Audio/voz:</strong> reconocimiento y segmentación con dependencia temporal.</li>
+      </ul>
+
+      <h3>Integraciones híbridas</h3>
+      <ul>
+        <li><strong>Feature extraction + MLP:</strong> usar LSTM/GRU para extraer representaciones temporales y un MLP para la decisión final.</li>
+        <li><strong>BiLSTM + atención:</strong> mejorar contexto y relevancia de tokens en tareas de NLP.</li>
+        <li><strong>Stacks profundas:</strong> normalización, residuales y capas densas para estabilizar redes secuenciales profundas.</li>
+      </ul>
+    </section>
+
+    <section id="conclusiones">
+      <h2>📌 Conclusiones</h2>
+      <p>Las MLP son eficientes y versátiles para datos estáticos, donde la estructura es tabular o se ha resumido previamente. Las LSTM, con su memoria interna y puertas, son preferibles cuando la <em>temporalidad, el orden y el contexto</em> son determinantes. La decisión práctica debe considerar volumen y calidad de datos, coste computacional, métricas objetivo y requisitos de explicabilidad.</p>
+      <p class="small">Una ingeniería cuidadosa de datos, selección de activaciones, normalización y regularización sólida es tan importante como la arquitectura. En problemas mixtos, los enfoques híbridos suelen ofrecer el mejor compromiso entre rendimiento y costo.</p>
+    </section>
+  </main>
+
+  <footer>
+    UNEFA 2025. Inteligencia Artificial
+  </footer>
+</body>
+</html>
